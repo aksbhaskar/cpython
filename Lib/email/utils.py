@@ -187,6 +187,9 @@ def getaddresses(fieldvalues, *, strict=True):
         v = _strip_quoted_realnames(v)
         # Expected number of addresses: 1 + number of commas
         n += 1 + v.count(',')
+    # The parser does not emit an empty address for a final comma.
+    if addr.endswith(','):
+        n -= 1
     if len(result) != n:
         return [('', '')]
 

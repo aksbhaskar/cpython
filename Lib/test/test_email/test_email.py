@@ -3511,6 +3511,17 @@ Foo
         # Test email.utils.supports_strict_parsing attribute
         self.assertEqual(email.utils.supports_strict_parsing, True)
 
+    def test_getaddresses_trailing_comma(self):
+        self.assertEqual(utils.getaddresses(['a@example.com,']),
+                         [('', 'a@example.com')])
+        self.assertEqual(
+            utils.getaddresses(['a@example.com', '"Last, First" <b@example.com>,']),
+            [('', 'a@example.com'), ('Last, First', 'b@example.com')])
+        self.assertEqual(utils.getaddresses(['a@example.com,', 'b@example.com']),
+                         [('', 'a@example.com'), ('', ''), ('', 'b@example.com')])
+        self.assertEqual(utils.getaddresses(['a@example.com <b@example.com>,']),
+                         [('', '')])
+
     def test_getaddresses_nasty(self):
         for addresses, expected in (
             (['"Sürname, Firstname" <to@example.com>'],
