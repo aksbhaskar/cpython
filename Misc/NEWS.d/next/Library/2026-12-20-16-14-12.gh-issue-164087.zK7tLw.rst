@@ -1,0 +1,2 @@
+Fix :mod:`urllib.robotparser` treating a percent-encoded slash as a path
+separator and adding extra slashes to paths starting with ``//``.
